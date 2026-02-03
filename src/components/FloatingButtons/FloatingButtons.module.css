@@ -1,0 +1,158 @@
+/* Floating Container */
+.floatingContainer {
+    position: fixed;
+    bottom: 20px;
+    right: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 9999;
+}
+
+/* Base Button Style */
+.floatingContainer a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btnIcon {
+    font-size: 1.5rem;
+}
+
+.btnLabel {
+    color: white;
+    white-space: nowrap;
+}
+
+/* Call Button - Orange */
+.callBtn {
+    background: linear-gradient(135deg, #FF6B35, #E85D26);
+    color: white;
+}
+
+.callBtn:hover,
+.callBtn:active {
+    transform: scale(1.05);
+    box-shadow: 0 6px 25px rgba(255, 107, 53, 0.5);
+}
+
+/* WhatsApp - Green (Most visible) */
+.whatsapp {
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: white;
+    animation: pulse-wa 2s infinite;
+}
+
+.whatsapp:hover,
+.whatsapp:active {
+    transform: scale(1.05);
+    box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);
+}
+
+.waIcon {
+    width: 28px;
+    height: 28px;
+}
+
+@keyframes pulse-wa {
+
+    0%,
+    100% {
+        box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 4px 35px rgba(37, 211, 102, 0.7);
+    }
+}
+
+/* Telegram - Blue */
+.telegram {
+    background: linear-gradient(135deg, #0088cc, #0066aa);
+    color: white;
+}
+
+.telegram:hover,
+.telegram:active {
+    transform: scale(1.05);
+    box-shadow: 0 6px 25px rgba(0, 136, 204, 0.6);
+}
+
+.tgIcon {
+    width: 24px;
+    height: 24px;
+}
+
+/* ==================
+   RESPONSIVE - Mobile First
+   ================== */
+
+/* Small phones */
+@media (max-width: 380px) {
+    .floatingContainer {
+        right: 12px;
+        bottom: 16px;
+    }
+
+    .floatingContainer a {
+        padding: 12px 14px;
+        font-size: 0.8rem;
+    }
+
+    .waIcon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .tgIcon {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+/* Tablets and Desktop - Icons only (save space) */
+@media (min-width: 769px) {
+    .floatingContainer {
+        right: 24px;
+        bottom: 24px;
+    }
+
+    .floatingContainer a {
+        padding: 16px;
+        border-radius: 50%;
+    }
+
+    .btnLabel {
+        display: none;
+    }
+
+    .callBtn {
+        display: none;
+        /* Hide call on desktop */
+    }
+}
+
+/* Large Desktop */
+@media (min-width: 1200px) {
+    .floatingContainer a {
+        padding: 18px;
+    }
+
+    .waIcon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .tgIcon {
+        width: 28px;
+        height: 28px;
+    }
+}

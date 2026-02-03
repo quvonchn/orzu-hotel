@@ -1,0 +1,315 @@
+.rooms {
+    padding: 5rem 0;
+    background: var(--bg-dark);
+    position: relative;
+    overflow: hidden;
+}
+
+.rooms::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+}
+
+.sectionHeader {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 0 1.5rem;
+}
+
+.sectionSubtitle {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--primary);
+    margin-bottom: 0.75rem;
+}
+
+.sectionTitle {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 5vw, 3rem);
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 0.75rem;
+}
+
+.sectionDescription {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Slider Container */
+.sliderContainer {
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Slider Track - Horizontal Scroll */
+.sliderTrack {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 1rem 1.5rem 2rem;
+}
+
+.sliderTrack::-webkit-scrollbar {
+    display: none;
+}
+
+/* Room Card */
+.roomCard {
+    flex: 0 0 85%;
+    max-width: 350px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    scroll-snap-align: center;
+    transition: all 0.3s ease;
+}
+
+.roomCard:hover {
+    border-color: var(--primary);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    transform: translateY(-5px);
+}
+
+.roomImage {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.roomImg {
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.roomCard:hover .roomImg {
+    transform: scale(1.05);
+}
+
+.roomBadge {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    padding: 0.4rem 0.8rem;
+    background: linear-gradient(135deg, var(--accent-gold), var(--accent-copper));
+    color: var(--bg-dark);
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 50px;
+    z-index: 10;
+}
+
+.roomContent {
+    padding: 1.25rem;
+}
+
+.roomType {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 0.75rem;
+}
+
+.roomAmenities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+}
+
+.roomAmenity {
+    padding: 0.3rem 0.6rem;
+    background: var(--surface-glass);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+.roomPricing {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+}
+
+.priceGroup {
+    display: flex;
+    flex-direction: column;
+}
+
+.priceLabel {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-bottom: 0.2rem;
+}
+
+.price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.pricePer {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+.roomBtn {
+    padding: 0.85rem 1.5rem;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border: none;
+    border-radius: 50px;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-height: 48px;
+    min-width: 110px;
+}
+
+.roomBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+}
+
+/* Navigation Arrows */
+.sliderArrow {
+    display: none;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--text-main);
+    font-size: 1.25rem;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+}
+
+.sliderArrow:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.prevArrow {
+    left: 1rem;
+}
+
+.nextArrow {
+    right: 1rem;
+}
+
+/* Progress Indicator */
+.sliderProgress {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.progressText {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+}
+
+.progressDots {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.progressDot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--border);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.progressDot:hover {
+    background: var(--text-muted);
+}
+
+.activeDot {
+    background: var(--primary);
+    transform: scale(1.2);
+}
+
+/* Desktop Styles */
+@media (min-width: 769px) {
+    .rooms {
+        padding: 6rem 2rem;
+    }
+
+    .sliderTrack {
+        padding: 1rem 4rem 2rem;
+        gap: 1.5rem;
+    }
+
+    .roomCard {
+        flex: 0 0 350px;
+    }
+
+    .sliderArrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .prevArrow {
+        left: 2rem;
+    }
+
+    .nextArrow {
+        right: 2rem;
+    }
+
+    .roomImage {
+        height: 240px;
+    }
+}
+
+/* Large Desktop */
+@media (min-width: 1200px) {
+    .sliderTrack {
+        justify-content: center;
+        gap: 2rem;
+    }
+
+    .roomCard {
+        flex: 0 0 320px;
+    }
+}
